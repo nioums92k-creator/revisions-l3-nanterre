@@ -1,430 +1,1404 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Révisions L3 Gestion — Paris Nanterre</title>
-  <style>
-    :root {
-      --bg: #FAF6F0;
-      --surface: #FFFDF9;
-      --ink: #3B2820;
-      --muted: #755D52;
-      --accent: #B87333;
-      --accent-soft: #F3E5D6;
-      --ok: #4A7C59;
-      --warn: #B84A39;
-      --border: #E5D8C9;
-      --radius: 16px;
-    }
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      padding-bottom: 92px;
-    }
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(250, 246, 240, 0.94);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-      padding: 14px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    header h1 { margin: 0; font-size: 1.05rem; font-weight: 700; }
-    header p { margin: 2px 0 0; font-size: 0.8rem; color: var(--muted); }
-    .btn {
-      min-height: 44px;
-      padding: 10px 14px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--ink);
-      font-weight: 600;
-      font-size: 0.9rem;
-      cursor: pointer;
-    }
-    .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
-    main { max-width: 960px; margin: 0 auto; padding: 18px; }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      margin-bottom: 14px;
-    }
-    .grid-exams {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 10px;
-    }
-    .exam-tile {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      background: var(--bg);
-    }
-    .exam-tile strong { display: block; font-size: 0.92rem; }
-    .exam-tile span { font-size: 0.8rem; color: var(--muted); }
-    .badge {
-      display: inline-block;
-      margin-top: 6px;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
-    .badge-ok { background: #E3EFE6; color: var(--ok); }
-    .badge-warn { background: #F7E5E2; color: var(--warn); }
-    .plan-row {
-      display: flex;
-      gap: 12px;
-      align-items: flex-start;
-      padding: 12px 0;
-      border-bottom: 1px solid var(--border);
-    }
-    .plan-row:last-child { border-bottom: 0; }
-    .plan-row.off { opacity: 0.65; }
-    .plan-row input[type="checkbox"] {
-      width: 24px;
-      height: 24px;
-      flex: 0 0 24px;
-      accent-color: var(--ok);
-      margin-top: 2px;
-    }
-    .nav-bar {
-      position: fixed;
-      left: 0; right: 0; bottom: 0;
-      z-index: 30;
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      display: flex;
-      overflow-x: auto;
-      padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
-      gap: 6px;
-    }
-    .nav-btn {
-      flex: 1 0 auto;
-      min-height: 48px;
-      padding: 0 12px;
-      border: 0;
-      border-radius: 12px;
-      background: transparent;
-      color: var(--muted);
-      font-weight: 600;
-      font-size: 0.84rem;
-      cursor: pointer;
-    }
-    .nav-btn.active { background: var(--accent-soft); color: var(--ink); }
-    .tab-panel { display: none; }
-    .tab-panel.active { display: block; }
-    .flashcard {
-      min-height: 170px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      cursor: pointer;
-    }
-    .qcm-opt {
-      display: block;
-      width: 100%;
-      text-align: left;
-      min-height: 48px;
-      margin: 8px 0;
-      padding: 12px 14px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--ink);
-      font-size: 0.92rem;
-      cursor: pointer;
-    }
-    .qcm-opt.correct { border-color: var(--ok); background: #E9F4EC; }
-    .qcm-opt.wrong { border-color: var(--warn); background: #FBEAE7; }
-    .expl { margin-top: 8px; padding: 10px 12px; border-radius: 10px; background: var(--bg); font-size: 0.88rem; }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Révisions L3 Gestion — Paris Nanterre</title>
+    <style>
+        :root {
+            --bg: #FAF6F0;
+            --surface: #FFFFFF;
+            --border: #E8E0D5;
+            --text: #2C241E;
+            --text-muted: #7A6A58;
+            --accent: #A6632C;
+            --accent-hover: #8F5323;
+            --nav-active: #F2E8DC;
+            --ok-bg: #EDF7F1;
+            --ok-border: #4F9A6E;
+            --ok-text: #275A3C;
+            --err-bg: #FDF0EF;
+            --err-border: #C95B55;
+            --err-text: #7C2B27;
+            --shadow: 0 1px 2px rgba(44, 36, 30, 0.04);
+            --radius: 12px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+            padding-bottom: 88px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Header minimaliste fixé en haut */
+        header {
+            background-color: var(--surface);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 20;
+        }
+
+        .header-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .header-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .header-subtitle {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        /* Boutons */
+        .btn {
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 8px 14px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background-color: var(--surface);
+            color: var(--text);
+            cursor: pointer;
+            transition: background-color 0.15s ease, border-color 0.15s ease;
+            white-space: nowrap;
+        }
+
+        .btn:hover {
+            background-color: var(--bg);
+        }
+
+        .btn-accent {
+            background-color: var(--accent);
+            border-color: var(--accent);
+            color: #FFFFFF;
+        }
+
+        .btn-accent:hover {
+            background-color: var(--accent-hover);
+            border-color: var(--accent-hover);
+        }
+
+        .btn-sm {
+            font-size: 12px;
+            padding: 6px 11px;
+            border-radius: 8px;
+        }
+
+        /* Contenu principal centré */
+        main {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 20px 16px 24px;
+        }
+
+        .tab-panel {
+            display: none;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+        /* Cartes */
+        .card {
+            background-color: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 18px 20px;
+            margin-bottom: 14px;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .card-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .card-subtitle {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .section-heading {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            margin: 18px 0 8px;
+        }
+
+        /* Barre de progression */
+        .progress-track {
+            width: 100%;
+            height: 7px;
+            background-color: #EFE8DE;
+            border-radius: 999px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background-color: var(--accent);
+            border-radius: 999px;
+            transition: width 0.25s ease;
+        }
+
+        /* Tâches & cases à cocher */
+        .task-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .task-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background-color: var(--surface);
+            transition: background-color 0.15s ease;
+        }
+
+        .task-item:hover {
+            background-color: #FCF9F5;
+        }
+
+        .task-item.done {
+            background-color: #F7F3ED;
+        }
+
+        .task-label {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            flex: 1;
+            cursor: pointer;
+        }
+
+        .task-item input[type="checkbox"] {
+            margin-top: 3px;
+            width: 16px;
+            height: 16px;
+            accent-color: var(--accent);
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .task-text {
+            font-size: 13.5px;
+            color: var(--text);
+            flex: 1;
+        }
+
+        .task-item.done .task-text {
+            text-decoration: line-through;
+            color: var(--text-muted);
+        }
+
+        .task-meta {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .delete-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 16px;
+            line-height: 1;
+            cursor: pointer;
+            padding: 2px 6px;
+            border-radius: 6px;
+        }
+
+        .delete-btn:hover {
+            background-color: var(--bg);
+            color: var(--err-text);
+        }
+
+        .add-row {
+            display: flex;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .add-input {
+            flex: 1;
+            padding: 8px 11px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 12.5px;
+            color: var(--text);
+            background: #FCF9F5;
+            outline: none;
+        }
+
+        .add-input:focus {
+            border-color: var(--accent);
+            background: var(--surface);
+        }
+
+        .tag {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-muted);
+            background-color: var(--bg);
+            border: 1px solid var(--border);
+            padding: 2px 8px;
+            border-radius: 999px;
+            margin-top: 8px;
+        }
+
+        /* QCM */
+        .qcm-question {
+            font-size: 14.5px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 12px;
+        }
+
+        .qcm-options {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .qcm-option {
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 11px 14px;
+            font-size: 13.5px;
+            color: var(--text);
+            background-color: var(--surface);
+            cursor: pointer;
+            text-align: left;
+            font-family: inherit;
+            transition: background-color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .qcm-option:hover:not(.locked) {
+            background-color: #FCF9F5;
+            border-color: #D5C8B8;
+        }
+
+        .qcm-option.correct {
+            background-color: var(--ok-bg);
+            border-color: var(--ok-border);
+            color: var(--ok-text);
+        }
+
+        .qcm-option.wrong {
+            background-color: var(--err-bg);
+            border-color: var(--err-border);
+            color: var(--err-text);
+        }
+
+        .qcm-explanation {
+            margin-top: 8px;
+            padding: 8px 11px;
+            border-radius: 8px;
+            background-color: rgba(255, 255, 255, 0.85);
+            border: 1px solid rgba(79, 154, 110, 0.25);
+            font-size: 12.5px;
+            color: var(--text);
+        }
+
+        .qcm-option.wrong .qcm-explanation {
+            border-color: rgba(201, 91, 85, 0.25);
+        }
+
+        .score-banner {
+            display: none;
+            background-color: var(--nav-active);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 14px 18px;
+            margin-bottom: 14px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .score-banner.visible {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        /* Flashcards */
+        .flashcard-box {
+            min-height: 220px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 28px 24px;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .flashcard-side {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+
+        .flashcard-content {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text);
+            max-width: 580px;
+            line-height: 1.5;
+        }
+
+        .flashcard-hint {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 16px;
+        }
+
+        .flashcard-controls {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        /* Filtres Cas */
+        .filter-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 14px;
+        }
+
+        .filter-pill {
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background-color: var(--surface);
+            color: var(--text-muted);
+            cursor: pointer;
+        }
+
+        .filter-pill.active {
+            background-color: var(--nav-active);
+            border-color: #D9CBB8;
+            color: var(--text);
+        }
+
+        /* Barre de navigation fixée en bas */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: var(--surface);
+            border-top: 1px solid var(--border);
+            z-index: 30;
+            padding: 8px 10px;
+        }
+
+        .bottom-nav-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 6px;
+        }
+
+        .nav-tab {
+            font-family: inherit;
+            font-size: 12.5px;
+            font-weight: 500;
+            color: var(--text-muted);
+            background: transparent;
+            border: none;
+            border-radius: 10px;
+            padding: 9px 6px;
+            cursor: pointer;
+            transition: background-color 0.15s ease, color 0.15s ease;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .nav-tab:hover {
+            background-color: #F7F2EB;
+            color: var(--text);
+        }
+
+        .nav-tab.active {
+            background-color: var(--nav-active);
+            color: var(--text);
+            font-weight: 700;
+        }
+
+        @media (max-width: 640px) {
+            .header-inner { padding: 12px 14px; }
+            .header-title { font-size: 15px; }
+            .header-subtitle { font-size: 11px; }
+            .nav-tab { font-size: 11px; padding: 8px 4px; }
+            .card { padding: 15px; }
+        }
+    </style>
 </head>
 <body>
-  <header>
-    <div>
-      <h1>Révisions L3 Gestion</h1>
-      <p id="today-label">Début planning : lundi 21/12/2026 (Lun–Ven, week-ends off)</p>
-    </div>
-    <button class="btn" id="reset-btn" type="button">Réinitialiser</button>
-  </header>
 
-  <main>
-    <!-- 1. Aujourd'hui / Cours -->
-    <section id="tab-today" class="tab-panel active">
-      <div class="card">
-        <strong>Comptes à rebours (7 examens — janvier 2027)</strong>
-        <div class="grid-exams" id="countdowns" style="margin-top:12px;"></div>
-      </div>
-      <div class="card">
-        <strong>Planning réparti (Lun–Ven uniquement, dès le 21/12/2026)</strong>
-        <div id="planning-list" style="margin-top:8px;"></div>
-      </div>
-    </section>
-
-    <!-- 2. Annales -->
-    <section id="tab-annales" class="tab-panel">
-      <div class="card">
-        <h2>Annales interactives</h2>
-        <p style="color:var(--muted);">Aucun sujet d'annale PDF n'a encore été trouvé dans ton Drive. Dès que tu m'en fournis, ils s'afficheront ici en mode QCM corrigé.</p>
-      </div>
-    </section>
-
-    <!-- 3. QCM Profs -->
-    <section id="tab-profs" class="tab-panel">
-      <div class="card">
-        <h2>QCM Profs</h2>
-        <p style="color:var(--muted);">Réservé exclusivement aux pré-tests, entraînements et séances de révision écrits par tes enseignants (aucun QCM inventé ici).</p>
-      </div>
-    </section>
-
-    <!-- 4. QCM -->
-    <section id="tab-qcm" class="tab-panel">
-      <div class="card" style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between;">
-        <div>
-          <strong>QCM d'entraînement</strong>
-          <div id="qcm-score" style="font-size:0.85rem; color:var(--muted);">Score : 0 / 0</div>
+    <header>
+        <div class="header-inner">
+            <div>
+                <div class="header-title">Révisions L3 Gestion</div>
+                <div class="header-subtitle">Du lundi 21/12/2026 au vendredi 01/01/2027 (10 jours ouvrés, week-ends off)</div>
+            </div>
+            <button type="button" class="btn" id="reset-btn">Réinitialiser</button>
         </div>
-        <div style="display:flex; gap:8px;">
-          <button class="btn" id="shuffle-btn" type="button">Mélanger</button>
-          <button class="btn btn-primary" id="stop-qcm-btn" type="button">Arrêter &amp; voir score</button>
+    </header>
+
+    <main>
+        <!-- 1. Aujourd'hui -->
+        <section id="tab-today" class="tab-panel active">
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <div class="card-title">Progression globale</div>
+                        <div class="card-subtitle" id="global-progress-text">0 / 0 tâches terminées</div>
+                    </div>
+                    <strong id="global-progress-pct" style="font-size:14px; color:var(--accent);">0%</strong>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill" id="global-progress-bar" style="width: 0%;"></div>
+                </div>
+            </div>
+
+            <div id="planning-container"></div>
+        </section>
+
+        <!-- 2. Annales -->
+        <section id="tab-annales" class="tab-panel">
+            <div class="card">
+                <div class="card-title">Fiches de synthèse &amp; Annales</div>
+                <div class="card-subtitle">Récapitulatif par matière pour l'examen.</div>
+            </div>
+            <div id="annales-container"></div>
+
+            <div class="section-heading">Mémo &amp; Pièges (Stats)</div>
+            <div id="stats-traps-container"></div>
+        </section>
+
+        <!-- 3. QCM Profs -->
+        <section id="tab-profs" class="tab-panel">
+            <div class="card">
+                <div class="card-title">0. Modalités d'examen — Introduction aux RH</div>
+                <div class="card-subtitle" style="margin-top:6px;">
+                    Rappels de cours et banque officielle des questions fournies par les enseignants : définition de la GRH, recrutement et évaluation des salariés.
+                </div>
+            </div>
+
+            <div class="section-heading">Banque de questions RH</div>
+            <div id="rh-bank-container"></div>
+        </section>
+
+        <!-- 4. QCM -->
+        <section id="tab-qcm" class="tab-panel">
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <div class="card-title">QCM d'entraînement</div>
+                        <div class="card-subtitle" id="qcm-score-label">Score : 0 / 0 (total : 12)</div>
+                    </div>
+                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                        <button type="button" class="btn" id="qcm-shuffle-btn">Mélanger</button>
+                        <button type="button" class="btn btn-accent" id="qcm-finish-btn">Arrêter &amp; voir score</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="qcm-score-banner" class="score-banner">
+                <span id="qcm-final-text"></span>
+                <button type="button" class="btn btn-sm" id="qcm-restart-btn">Recommencer</button>
+            </div>
+
+            <div id="qcm-list"></div>
+        </section>
+
+        <!-- 5. Flashcards -->
+        <section id="tab-flashcards" class="tab-panel">
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <div class="card-title">Flashcards de révision</div>
+                        <div class="card-subtitle" id="fc-counter">Carte 1 / 14</div>
+                    </div>
+                    <button type="button" class="btn btn-sm" id="fc-shuffle-btn">Mélanger</button>
+                </div>
+            </div>
+
+            <div class="card flashcard-box" id="flashcard-card">
+                <div class="flashcard-side" id="fc-side">QUESTION</div>
+                <div class="flashcard-content" id="fc-content"></div>
+                <div class="flashcard-hint" id="fc-hint">Clique sur la carte pour voir la réponse</div>
+            </div>
+
+            <div class="flashcard-controls">
+                <button type="button" class="btn" id="fc-prev-btn">Précédent</button>
+                <button type="button" class="btn btn-accent" id="fc-flip-btn">Retourner</button>
+                <button type="button" class="btn" id="fc-next-btn">Suivant</button>
+            </div>
+        </section>
+
+        <!-- 6. Cas -->
+        <section id="tab-cas" class="tab-panel">
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <div class="card-title">Suivi des cas pratiques</div>
+                        <div class="card-subtitle" id="cas-progress-text">0 / 0 cas faits</div>
+                    </div>
+                    <strong id="cas-progress-pct" style="font-size:13px; color:var(--accent);">0%</strong>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill" id="cas-progress-bar" style="width: 0%;"></div>
+                </div>
+            </div>
+
+            <div class="filter-row" id="cas-filters">
+                <button type="button" class="filter-pill active" data-subject="all">Tous</button>
+                <button type="button" class="filter-pill" data-subject="Statistiques appliquées à la gestion">Statistiques</button>
+                <button type="button" class="filter-pill" data-subject="Comptabilité de gestion">Compta gestion</button>
+                <button type="button" class="filter-pill" data-subject="DCI">DCI</button>
+                <button type="button" class="filter-pill" data-subject="Diagnostic financier">Diagnostic financier</button>
+                <button type="button" class="filter-pill" data-subject="Comptabilité approfondie">Compta appro</button>
+            </div>
+
+            <div id="cas-container"></div>
+        </section>
+    </main>
+
+    <!-- Barre de navigation fixée en bas -->
+    <nav class="bottom-nav">
+        <div class="bottom-nav-inner">
+            <button type="button" class="nav-tab active" data-tab="today">Aujourd'hui</button>
+            <button type="button" class="nav-tab" data-tab="annales">Annales</button>
+            <button type="button" class="nav-tab" data-tab="profs">QCM Profs</button>
+            <button type="button" class="nav-tab" data-tab="qcm">QCM</button>
+            <button type="button" class="nav-tab" data-tab="flashcards">Flashcards</button>
+            <button type="button" class="nav-tab" data-tab="cas">Cas</button>
         </div>
-      </div>
-      <div id="qcm-container"></div>
-    </section>
+    </nav>
 
-    <!-- 5. Flashcards -->
-    <section id="tab-flashcards" class="tab-panel">
-      <div id="flashcards-list"></div>
-    </section>
+    <script>
+        (function () {
+            "use strict";
 
-    <!-- 6. Cas pratiques -->
-    <section id="tab-cas" class="tab-panel">
-      <div class="card">
-        <h3>Comportement du consommateur — TD3 : « Le Canard Laqué »</h3>
-        <p>Mêmes plats, deux présentations : le menu A (photos, codes, jaune/rouge) infère un positionnement rapide et économique ; le menu B (sans photos, typographie sobre, beige/or) active un effet de halo haut de gamme.</p>
-      </div>
-      <div class="card">
-        <h3>Comptabilité approfondie — TD 3/4/5 : Régularisations</h3>
-        <p>Créances douteuses et irrécouvrables (ex. Bourdon, Benjamin), ajustements VMP (5903 / 68665 / 78665) et stocks (6037/37, 395/397) selon le principe de prudence.</p>
-      </div>
-    </section>
-  </main>
+            var STORAGE_TASKS = "l3_nanterre_tasks_clean_v1";
+            var STORAGE_CAS = "l3_nanterre_cas_clean_v1";
+            var STORAGE_QCM = "l3_nanterre_qcm_clean_v1";
 
-  <nav class="nav-bar" aria-label="Navigation principale">
-    <button class="nav-btn active" data-tab="today">Aujourd'hui</button>
-    <button class="nav-btn" data-tab="annales">Annales</button>
-    <button class="nav-btn" data-tab="profs">QCM Profs</button>
-    <button class="nav-btn" data-tab="qcm">QCM</button>
-    <button class="nav-btn" data-tab="flashcards">Flashcards</button>
-    <button class="nav-btn" data-tab="cas">Cas</button>
-  </nav>
+            // Planning exact sur 10 jours ouvrés (21/12/2026 au 01/01/2027, week-ends off)
+            var DEFAULT_TASKS = [
+                // Lun 21/12 — Comportement du consommateur
+                { id: "t-cc-1", day: "Lun 21/12", subject: "Comportement du consommateur", label: "TD 1", done: true },
+                { id: "t-cc-2", day: "Lun 21/12", subject: "Comportement du consommateur", label: "TD 2", done: true },
+                { id: "t-cc-3", day: "Lun 21/12", subject: "Comportement du consommateur", label: "TD 3", done: true },
+                { id: "t-cc-4", day: "Lun 21/12", subject: "Comportement du consommateur", label: "Révision des concepts clés", done: false },
 
-  <script>
-    const STORAGE_KEY = "nanterre_l3_rev_v2";
-    const REF_DATE = new Date("2026-12-18T09:00:00");
+                // Mar 22/12 — Comptabilité approfondie
+                { id: "t-ca-1", day: "Mar 22/12", subject: "Comptabilité approfondie", label: "CFA distance 1", done: false },
+                { id: "t-ca-2", day: "Mar 22/12", subject: "Comptabilité approfondie", label: "CFA distance 2", done: false },
+                { id: "t-ca-3", day: "Mar 22/12", subject: "Comptabilité approfondie", label: "Corrigés TD 1–3", done: false },
 
-    const EXAMS = [
-      { name: "Comptabilité financière approfondie", date: "2027-01-04", status: "PDF prêts", cls: "badge-ok" },
-      { name: "Comportement du consommateur", date: "2027-01-04", status: "PDF prêts", cls: "badge-ok" },
-      { name: "Introduction à la fonction RH", date: "2027-01-06", status: "En attente PDF", cls: "badge-warn" },
-      { name: "Décisions et choix d'investissement", date: "2027-01-07", status: "En attente PDF", cls: "badge-warn" },
-      { name: "Comptabilité de gestion", date: "2027-01-11", status: "En attente PDF", cls: "badge-warn" },
-      { name: "Diagnostic financier", date: "2027-01-13", status: "En attente PDF", cls: "badge-warn" },
-      { name: "Statistiques appliquées aux sciences de gestion", date: "2027-01-15", status: "En attente PDF", cls: "badge-warn" }
-    ];
+                // Mer 23/12 — Introduction aux RH
+                { id: "t-rh-1", day: "Mer 23/12", subject: "Introduction aux RH", label: "0. Modalités exam RH", done: false },
+                { id: "t-rh-2", day: "Mer 23/12", subject: "Introduction aux RH", label: "CM RH distance 1", done: false },
+                { id: "t-rh-3", day: "Mer 23/12", subject: "Introduction aux RH", label: "Banque de questions 1 : Qu'est-ce que la GRH", done: false },
+                { id: "t-rh-4", day: "Mer 23/12", subject: "Introduction aux RH", label: "Banque de questions 2 : Le recrutement", done: false },
+                { id: "t-rh-5", day: "Mer 23/12", subject: "Introduction aux RH", label: "Banque de questions 3 : L'évaluation", done: false },
 
-    const PLANNING = [
-      { id: "d21", label: "Lun 21/12 — Conso (CM1–4, TD1–2) & Compta appro (créances)" },
-      { id: "d22", label: "Mar 22/12 — Compta appro (VMP, stocks) & RH (bases)" },
-      { id: "d23", label: "Mer 23/12 — Investissement & Conso (attitudes, TD3)" },
-      { id: "d24", label: "Jeu 24/12 — Compta gestion & Diagnostic financier" },
-      { id: "d25", label: "Ven 25/12 — Stats + Flashcards / QCM" },
-      { id: "off1", label: "Sam 26/12 & Dim 27/12 — Repos (week-end off)", off: true },
-      { id: "d28", label: "Lun 28/12 — Révision complète Compta appro" },
-      { id: "d29", label: "Mar 29/12 — Révision complète Conso + cas Le Canard Laqué" },
-      { id: "d30", label: "Mer 30/12 — RH approfondissement & Investissement (exercices)" },
-      { id: "d31", label: "Jeu 31/12 — Compta gestion & Diagnostic financier (entraînement)" },
-      { id: "d01", label: "Ven 01/01 — Ciblé points faibles (Compta appro & Conso)" },
-      { id: "off2", label: "Sam 02/01 & Dim 03/01 — Repos (week-end off)", off: true },
-      { id: "e04", label: "Lun 04/01 — EXAMENS : Compta appro + Conso" },
-      { id: "d05", label: "Mar 05/01 — Dernières révisions : RH" },
-      { id: "e06", label: "Mer 06/01 — EXAMEN : RH (+ Investissement)" },
-      { id: "e07", label: "Jeu 07/01 — EXAMEN : Décisions et choix d'investissement" },
-      { id: "d08", label: "Ven 08/01 — Révisions : Comptabilité de gestion" },
-      { id: "off3", label: "Sam 09/01 & Dim 10/01 — Repos (week-end off)", off: true },
-      { id: "e11", label: "Lun 11/01 — EXAMEN : Comptabilité de gestion" },
-      { id: "d12", label: "Mar 12/01 — Dernières révisions : Diagnostic financier" },
-      { id: "e13", label: "Mer 13/01 — EXAMEN : Diagnostic financier" },
-      { id: "d14", label: "Jeu 14/01 — Dernières révisions : Statistiques" },
-      { id: "e15", label: "Ven 15/01 — EXAMEN : Statistiques appliquées" }
-    ];
+                // Jeu 24/12 — DCI
+                { id: "t-dci-1", day: "Jeu 24/12", subject: "DCI", label: "Fiche DCI complète", done: false },
+                { id: "t-dci-2", day: "Jeu 24/12", subject: "DCI", label: "CM (Application CPMC, Cas Frétillante, Fiche incertitude chap 4, Cas Sophia 1)", done: false },
+                { id: "t-dci-3", day: "Jeu 24/12", subject: "DCI", label: "TD1 (1.1 à 1.5 : Mancelle, Anony, California, Hôtel, Texas)", done: false },
 
-    const QCMS = [
-      {
-        id: "q1",
-        q: "Selon l'article de Zi Wang (TD1), qu'est-ce qui distingue un système de recommandation intuitif d'un système intrusif ?",
-        opts: [
-          { t: "La transparence, le contrôle perçu et la pertinence des suggestions", ok: true, ex: "Vrai : l'intrusivité tient surtout à la perception de collecte opaque ou excessive de données." },
-          { t: "Uniquement la présence d'une interface vocale", ok: false, ex: "Faux : le texte ne réduit pas l'intrusivité à la voix." },
-          { t: "L'absence totale de personnalisation", ok: false, ex: "Faux : la personnalisation pertinente peut renforcer l'intuitivité." }
-        ]
-      },
-      {
-        id: "q2",
-        q: "En comptabilité approfondie, quel compte enregistre la variation de stock de marchandises ?",
-        opts: [
-          { t: "6037 / 37", ok: true, ex: "Vrai : 6037 correspond aux variations de stocks de marchandises." },
-          { t: "71355 / 355", ok: false, ex: "Faux : 71355 / 355 concerne les produits finis." },
-          { t: "654 / 411", ok: false, ex: "Faux : cela relève des pertes sur créances irrécouvrables." }
-        ]
-      }
-    ];
+                // Ven 25/12 — Comptabilité de gestion
+                { id: "t-cg-1", day: "Ven 25/12", subject: "Comptabilité de gestion", label: "Fiche de révision complète", done: false },
+                { id: "t-cg-2", day: "Ven 25/12", subject: "Comptabilité de gestion", label: "CM 1–3 (ABYX, AJIK, ELECBIKE)", done: false },
+                { id: "t-cg-3", day: "Ven 25/12", subject: "Comptabilité de gestion", label: "TD 1–3 (MARTIA-FRAME, SODETEC, GEE)", done: false },
 
-    const FLASHCARDS = [
-      { rect: "Effet de halo (TD3)", vers: "L'impression globale (menu, décors, typographie) influence l'évaluation du prix et de la qualité." },
-      { rect: "Principe de prudence", vers: "Constatation des dépréciations probables dès l'inventaire pour ne pas surévaluer l'actif." },
-      { rect: "Conditionnement classique", vers: "Association répétée d'un stimulus neutre (devenu SC) à un SNC pour déclencher une RC." }
-    ];
+                // Lun 28/12 — Statistiques appliquées à la gestion
+                { id: "t-st-1", day: "Lun 28/12", subject: "Statistiques appliquées à la gestion", label: "Régression linéaire simple : Cours MCO, tests Student/Fisher F = t², R², 4 graphes diagnostic R, transformations log", done: false },
+                { id: "t-st-2", day: "Lun 28/12", subject: "Statistiques appliquées à la gestion", label: "Exercices 1 à 5 : Pop. agricole, Criminologie, Offres/Demandes, Espérance de vie, Éléphants", done: false },
+                { id: "t-st-3", day: "Lun 28/12", subject: "Statistiques appliquées à la gestion", label: "Régression multiple", done: false },
 
-    let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{"checks":{},"answers":{},"stopped":false}');
-    function save() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+                // Mar 29/12 — Comptabilité approfondie
+                { id: "t-ca-4", day: "Mar 29/12", subject: "Comptabilité approfondie", label: "CFA distance 3", done: false },
+                { id: "t-ca-5", day: "Mar 29/12", subject: "Comptabilité approfondie", label: "CFA distance 4", done: false },
+                { id: "t-ca-6", day: "Mar 29/12", subject: "Comptabilité approfondie", label: "Compta appro visio 5", done: false },
+                { id: "t-ca-7", day: "Mar 29/12", subject: "Comptabilité approfondie", label: "Corrigés TD 3–5 et TD 5–8", done: false },
 
-    function renderCountdowns() {
-      const el = document.getElementById("countdowns");
-      el.innerHTML = EXAMS.map(e => {
-        const diff = Math.ceil((new Date(e.date + "T09:00:00") - REF_DATE) / 86400000);
-        return `<div class="exam-tile"><strong>${e.name}</strong><span>${e.date.split("-").reverse().join("/")} • J-${diff}</span><div class="badge ${e.cls}">${e.status}</div></div>`;
-      }).join("");
-    }
+                // Mer 30/12 — DCI
+                { id: "t-dci-4", day: "Mer 30/12", subject: "DCI", label: "TD1 (1.6 à 1.9 : Arpège, Ric, Valk, Charbyde)", done: false },
+                { id: "t-dci-5", day: "Mer 30/12", subject: "DCI", label: "TD2 (2.1 à 2.4 : Anova, Rebumix, Nipul, Messine)", done: false },
 
-    function renderPlanning() {
-      const el = document.getElementById("planning-list");
-      el.innerHTML = PLANNING.map(p => `
-        <label class="plan-row ${p.off ? "off" : ""}">
-          <input type="checkbox" ${p.off ? "disabled" : ""} ${state.checks[p.id] ? "checked" : ""} data-id="${p.id}" />
-          <span>${p.label}</span>
-        </label>
-      `).join("");
-      el.querySelectorAll("input[type=checkbox]").forEach(cb => {
-        cb.addEventListener("change", () => {
-          state.checks[cb.dataset.id] = cb.checked;
-          save();
-        });
-      });
-    }
+                // Jeu 31/12 — Comptabilité de gestion & Diagnostic financier
+                { id: "t-cg-4", day: "Jeu 31/12", subject: "Comptabilité de gestion & Diagnostic financier", label: "Compta gestion CM 4–5 (FIGARI, SATA) & TD 4–5 (EUDES, SYRAH)", done: false },
+                { id: "t-df-1", day: "Jeu 31/12", subject: "Comptabilité de gestion & Diagnostic financier", label: "Diagnostic financier Fiches 1–4 (Intro, SIG, Structure financière, Bilan fonctionnel)", done: false },
+                { id: "t-df-2", day: "Jeu 31/12", subject: "Comptabilité de gestion & Diagnostic financier", label: "TD3 TEXAO & TD4 Synthèse", done: false },
 
-    function shuffleArray(arr) {
-      const a = arr.slice();
-      for (let i = a.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [a[i], a[j]] = [a[j], a[i]];
-      }
-      return a;
-    }
+                // Ven 01/01 — Statistiques & Révisions globales
+                { id: "t-sy-1", day: "Ven 01/01", subject: "Statistiques & Révisions globales", label: "ANOVA à 1 facteur", done: false },
+                { id: "t-sy-2", day: "Ven 01/01", subject: "Statistiques & Révisions globales", label: "Régression logistique (odds ratio, Wald, rapport de vraisemblance, matrice de confusion)", done: false },
+                { id: "t-sy-3", day: "Ven 01/01", subject: "Statistiques & Révisions globales", label: "Annales, QCM & Flashcards", done: false }
+            ];
 
-    let qcmOrder = QCMS.map(q => ({ ...q, opts: shuffleArray(q.opts) }));
+            var ANNALES = [
+                {
+                    subject: "Statistiques appliquées à la gestion",
+                    title: "Régression linéaire simple, Multiple, ANOVA & Logistique",
+                    desc: "Cours MCO, tests Student/Fisher (F = t²), R², 4 graphes diagnostic R, transformations log + 5 exercices corrigés (Pop. agricole, Criminologie, Offres/Demandes, Espérance de vie, Éléphants)."
+                },
+                {
+                    subject: "Comptabilité de gestion",
+                    title: "Fiche de révision complète",
+                    desc: "Coûts complets, imputation rationnelle, coûts partiels et seuil de rentabilité."
+                },
+                {
+                    subject: "DCI",
+                    title: "Fiche DCI complète & Fiche incertitude chap 4",
+                    desc: "Décision en avenir certain/incertain, critères (Wald, Savage, Laplace) et cas pratiques."
+                },
+                {
+                    subject: "Diagnostic financier",
+                    title: "Fiches 1 à 4 (Intro, SIG, Structure financière, Bilan fonctionnel)",
+                    desc: "Soldes intermédiaires de gestion, FRNG, BFR, Trésorerie nette et ratios de structure."
+                },
+                {
+                    subject: "Introduction aux RH",
+                    title: "0. Modalités exam RH & Banque de questions 1–3",
+                    desc: "Définition de la GRH, processus de recrutement et évaluation des salariés."
+                },
+                {
+                    subject: "Comptabilité approfondie",
+                    title: "CFA distance 1–4, visio 5 & Corrigés TD 1–8",
+                    desc: "Immobilisations, stocks, amortissements, provisions, rattachement des charges et produits."
+                }
+            ];
 
-    function renderQCM() {
-      const wrap = document.getElementById("qcm-container");
-      let okCount = 0;
-      const answeredCount = Object.keys(state.answers).length;
-      wrap.innerHTML = qcmOrder.map((q, idx) => {
-        const chosen = state.answers[q.id];
-        const optsHtml = q.opts.map((o, oi) => {
-          let cls = "qcm-opt";
-          if (chosen !== undefined || state.stopped) {
-            if (o.ok) cls += " correct";
-            else if (chosen === oi) cls += " wrong";
-          }
-          const showEx = (chosen === oi || (state.stopped && o.ok));
-          return `<button class="${cls}" data-qid="${q.id}" data-oi="${oi}" type="button">${o.t}${showEx ? `<div class="expl">${o.ex}</div>` : ""}</button>`;
-        }).join("");
-        return `<div class="card"><strong>Q${idx + 1}. ${q.q}</strong>${optsHtml}</div>`;
-      }).join("");
+            var STATS_TRAPS = [
+                {
+                    title: "Équivalence F = t² en régression linéaire simple uniquement",
+                    body: "En régression simple (1 variable explicative), le test global de Fisher et le test de Student sur β₁ sont équivalents : f_obs = t_obs² avec ddl = n - 2."
+                },
+                {
+                    title: "Erreur fréquente corrigée : règle de la p-valeur",
+                    body: "Si p-valeur > 0.05, on NE rejette PAS H0. On rejette H0 uniquement lorsque p-valeur ≤ 0.05."
+                },
+                {
+                    title: "Régression logistique : pas de terme d'erreur E_i",
+                    body: "Il n'y a jamais de terme d'erreur E_i en régression logistique. Pour l'interprétation du signe (ex. smartphone) : un coefficient négatif signifie un odds plus faible que la modalité de référence (OR < 1)."
+                },
+                {
+                    title: "Matrice de confusion",
+                    body: "Bien vérifier les faux positifs + faux négatifs (cases hors diagonale) : taux d'erreur = (FP + FN) / Total."
+                }
+            ];
 
-      QCMS.forEach(q => {
-        const c = state.answers[q.id];
-        if (c !== undefined) {
-          const found = qcmOrder.find(x => x.id === q.id);
-          if (found && found.opts[c] && found.opts[c].ok) okCount++;
-        }
-      });
-      document.getElementById("qcm-score").textContent = `Score : ${okCount} / ${answeredCount} (total : ${QCMS.length})`;
+            var RH_BANK = [
+                {
+                    title: "0. Modalités exam RH",
+                    body: "Rappels des modalités d'examen et préparation ciblée à partir de la banque officielle des questions de cours."
+                },
+                {
+                    title: "1. Qu'est-ce que la GRH ?",
+                    body: "Définition, missions stratégiques et opérationnelles, et évolution de la fonction Personnel vers la Gestion des Ressources Humaines."
+                },
+                {
+                    title: "2. Le recrutement des salariés",
+                    body: "Identification du besoin, fiche de poste, sourcing, sélection, entretien structuré, décision, intégration et suivi."
+                },
+                {
+                    title: "3. L'évaluation des salariés",
+                    body: "Objectifs, outils (entretiens annuels, grilles) et biais d'évaluation (effet de halo, tendance centrale, indulgence)."
+                }
+            ];
 
-      wrap.querySelectorAll(".qcm-opt").forEach(btn => {
-        btn.addEventListener("click", () => {
-          state.answers[btn.dataset.qid] = Number(btn.dataset.oi);
-          save();
-          renderQCM();
-        });
-      });
-    }
+            var DEFAULT_QCM = [
+                {
+                    q: "En régression linéaire simple, quelle relation lie la statistique F (Fisher) et la statistique t (Student) de β₁ ?",
+                    options: ["F = t²", "F = 2t", "F = √t"],
+                    answer: 0,
+                    explanation: "En régression linéaire simple (1 variable explicative), f_obs = t_obs²."
+                },
+                {
+                    q: "En régression linéaire simple avec n observations, que vaut le degré de liberté résiduel (ddl de SCR) ?",
+                    options: ["n - 1", "n - 2", "n - 3"],
+                    answer: 1,
+                    explanation: "On estime deux paramètres (β₀ et β₁), donc ddl(SCR) = n - 2."
+                },
+                {
+                    q: "Que signifie un coefficient de détermination R² = 0,6991 ?",
+                    options: [
+                        "69,91 % des erreurs sont nulles",
+                        "Environ 70 % de la variabilité de Y est expliquée par X",
+                        "La pente β₁ est égale à 0,6991"
+                    ],
+                    answer: 1,
+                    explanation: "R² = SCE / SCT mesure la part de variabilité de Y expliquée par le modèle."
+                },
+                {
+                    q: "Pourquoi effectue-t-on une transformation logarithmique log(X) ou log(Y) en régression simple ?",
+                    options: [
+                        "Pour linéariser la relation afin d'utiliser le modèle linéaire",
+                        "Pour supprimer l'ordonnée à l'origine β₀",
+                        "Pour diminuer le nombre d'observations n"
+                    ],
+                    answer: 0,
+                    explanation: "La transformation log permet de rendre une relation non linéaire ou exponentielle linéaire."
+                },
+                {
+                    q: "Quel graphe de diagnostic R permet de vérifier l'hypothèse de normalité des résidus ?",
+                    options: ["Residuals vs Fitted", "Normal Q-Q", "Scale-Location"],
+                    answer: 1,
+                    explanation: "Le Normal Q-Q plot compare les quantiles empiriques des résidus standardisés aux quantiles théoriques d'une loi normale."
+                },
+                {
+                    q: "En ANOVA à 1 facteur sous R, quelle est la contrainte d'identification par défaut ?",
+                    options: ["α₁ = 0 (modalité de référence)", "Σ αᵢ = 1", "β₀ = 0"],
+                    answer: 0,
+                    explanation: "Par défaut, R fixe la première modalité comme référence avec α₁ = 0."
+                },
+                {
+                    q: "En régression logistique binaire, si p-valeur = 0,558 au seuil de 5 %, que conclut-on ?",
+                    options: [
+                        "On rejette H0",
+                        "On ne rejette pas H0 car 0,558 > 0,05",
+                        "L'odds ratio est forcément supérieur à 1"
+                    ],
+                    answer: 1,
+                    explanation: "Dès que p-valeur > 0,05, on ne rejette pas l'hypothèse nulle H0."
+                },
+                {
+                    q: "En comptabilité approfondie, quel couple de comptes enregistre la variation de stock de marchandises ?",
+                    options: ["654 / 411", "6037 / 37", "71355 / 355"],
+                    answer: 1,
+                    explanation: "Le compte 6037 enregistre la variation de stock de marchandises en contrepartie du compte 37."
+                },
+                {
+                    q: "En diagnostic financier, comment se calcule le BFR ?",
+                    options: [
+                        "Ressources stables - Emplois stables",
+                        "Actif circulant - Passif circulant (hors trésorerie)",
+                        "Trésorerie active - Trésorerie passive"
+                    ],
+                    answer: 1,
+                    explanation: "Le BFR correspond à l'actif circulant hors trésorerie moins le passif circulant hors trésorerie."
+                },
+                {
+                    q: "En comptabilité de gestion, comment se calcule le seuil de rentabilité en chiffre d'affaires ?",
+                    options: [
+                        "Charges fixes / Taux de marge sur coût variable",
+                        "Charges variables / Chiffre d'affaires",
+                        "Résultat net × Charges fixes"
+                    ],
+                    answer: 0,
+                    explanation: "Le seuil de rentabilité est atteint quand la marge sur coût variable couvre les charges fixes."
+                },
+                {
+                    q: "En DCI (décision en incertitude), quel est le principe du critère de Wald ?",
+                    options: [
+                        "Faire la moyenne simple des résultats",
+                        "Maximiser le gain minimum (Maximin)",
+                        "Choisir le gain maximum absolu (Maximax)"
+                    ],
+                    answer: 1,
+                    explanation: "Le critère de Wald retient la stratégie offrant le meilleur des pires résultats."
+                },
+                {
+                    q: "En Introduction aux RH, qu'est-ce que l'effet de halo lors d'une évaluation ?",
+                    options: [
+                        "Généraliser une seule impression positive à toute l'évaluation",
+                        "Donner la même note moyenne à tout le monde",
+                        "Évaluer uniquement la dernière semaine"
+                    ],
+                    answer: 0,
+                    explanation: "L'effet de halo déforme le jugement global à partir d'un seul critère marquant."
+                }
+            ];
 
-    function renderFlashcards() {
-      const el = document.getElementById("flashcards-list");
-      el.innerHTML = FLASHCARDS.map((f, i) => `
-        <div class="card flashcard" data-i="${i}">
-          <span class="badge">Recto — toucher pour retourner</span>
-          <strong style="margin-top:10px; font-size:1.05rem;">${f.rect}</strong>
-          <p class="fc-back" style="display:none; margin-top:10px; color:var(--muted);">${f.vers}</p>
-        </div>
-      `).join("");
-      el.querySelectorAll(".flashcard").forEach(card => {
-        card.addEventListener("click", () => {
-          const back = card.querySelector(".fc-back");
-          const badge = card.querySelector(".badge");
-          const open = back.style.display === "block";
-          back.style.display = open ? "none" : "block";
-          badge.textContent = open ? "Recto — toucher pour retourner" : "Verso";
-        });
-      });
-    }
+            var DEFAULT_FLASHCARDS = [
+                { subject: "Régression simple", q: "Comment s'écrit le modèle de régression linéaire simple ?", a: "Yᵢ = β₀ + β₁xᵢ + Eᵢ pour i = 1,…,n, avec Eᵢ i.i.d. ~ N(0, σ²)." },
+                { subject: "Régression simple", q: "Quelles sont les formules des estimateurs MCO β̂₁ et β̂₀ ?", a: "β̂₁ = Σ(xᵢ - x̄)(yᵢ - ȳ) / Σ(xᵢ - x̄)² = rₙ · (s_y / s_x) et β̂₀ = ȳ - β̂₁x̄." },
+                { subject: "Régression simple", q: "Comment estime-t-on la variance des erreurs σ² ?", a: "s² = SCR / (n - 2) = CMR (carré du Residual standard error sous R)." },
+                { subject: "Régression simple", q: "Que vérifient les 4 graphes de diagnostic R ?", a: "1) Residuals vs Fitted : linéarité. 2) Normal Q-Q : normalité. 3) Scale-Location : homoscédasticité. 4) Residuals vs Leverage : valeurs atypiques." },
+                { subject: "Régression simple", q: "Comment interpréter R² = SCE / SCT ?", a: "Part de la variabilité totale de Y expliquée par X (entre 0 et 1). Plus il est proche de 1, plus les prédictions sont précises." },
+                { subject: "Régression logistique", q: "Y a-t-il un terme d'erreur E_i en régression logistique ?", a: "Non, jamais de E_i : on modélise directement le logit de la probabilité." },
+                { subject: "Régression logistique", q: "Comment interpréter OR = exp(β̂ⱼ) ?", a: "Facteur multiplicatif de l'odds quand Xⱼ augmente d'une unité, toutes choses égales par ailleurs." },
+                { subject: "Compta approfondie", q: "Quel compte enregistre la variation de stock de marchandises ?", a: "6037 en contrepartie du compte de stock 37." },
+                { subject: "Compta approfondie", q: "Différence entre charge à payer et CCA ?", a: "Charge à payer = exercice N, facture non reçue (408). CCA = enregistrée en N mais concerne N+1 (486)." },
+                { subject: "Diagnostic financier", q: "Relation fondamentale du bilan fonctionnel ?", a: "Trésorerie nette = FRNG - BFR." },
+                { subject: "Compta gestion", q: "Formule du seuil de rentabilité en CA ?", a: "Charges fixes / Taux de marge sur coût variable." },
+                { subject: "DCI", q: "Qu'est-ce que le critère de Savage ?", a: "Le critère du regret minimax : minimiser le regret maximal." },
+                { subject: "Introduction aux RH", q: "Grandes étapes du recrutement ?", a: "Besoin et profil, sourcing, sélection, entretien, décision, intégration et suivi." },
+                { subject: "Comportement du conso", q: "Qu'est-ce qui rend une recommandation perçue comme intuitive ?", a: "La transparence, le contrôle perçu et la pertinence des suggestions." }
+            ];
 
-    document.querySelectorAll(".nav-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
-        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
-        btn.classList.add("active");
-        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
-      });
-    });
+            var DEFAULT_CAS = [
+                // Statistiques
+                { id: "c-st-1", subject: "Statistiques appliquées à la gestion", group: "Régression simple", title: "Ex 1 : Population agricole & consommation alimentaire", done: false },
+                { id: "c-st-2", subject: "Statistiques appliquées à la gestion", group: "Régression simple", title: "Ex 2 : Criminologie", done: false },
+                { id: "c-st-3", subject: "Statistiques appliquées à la gestion", group: "Régression simple", title: "Ex 3 : Offres et demandes d'emplois", done: false },
+                { id: "c-st-4", subject: "Statistiques appliquées à la gestion", group: "Régression simple", title: "Ex 4 : Espérance de vie (logTele vs logMedecin)", done: false },
+                { id: "c-st-5", subject: "Statistiques appliquées à la gestion", group: "Régression simple", title: "Ex 5 : Population d'éléphants", done: false },
+                { id: "c-st-6", subject: "Statistiques appliquées à la gestion", group: "Régression multiple", title: "Exercices de régression multiple", done: false },
+                { id: "c-st-7", subject: "Statistiques appliquées à la gestion", group: "ANOVA", title: "ANOVA à 1 facteur", done: false },
+                { id: "c-st-8", subject: "Statistiques appliquées à la gestion", group: "Logistique", title: "Régression logistique (odds ratio, Wald, matrice de confusion)", done: false },
 
-    document.getElementById("shuffle-btn").addEventListener("click", () => {
-      qcmOrder = shuffleArray(QCMS).map(q => ({ ...q, opts: shuffleArray(q.opts) }));
-      renderQCM();
-    });
+                // Compta gestion
+                { id: "c-cg-1", subject: "Comptabilité de gestion", group: "CM", title: "ABYX", done: false },
+                { id: "c-cg-2", subject: "Comptabilité de gestion", group: "CM", title: "AJIK", done: false },
+                { id: "c-cg-3", subject: "Comptabilité de gestion", group: "CM", title: "ELECBIKE", done: false },
+                { id: "c-cg-4", subject: "Comptabilité de gestion", group: "CM", title: "FIGARI", done: false },
+                { id: "c-cg-5", subject: "Comptabilité de gestion", group: "CM", title: "SATA", done: false },
+                { id: "c-cg-6", subject: "Comptabilité de gestion", group: "TD", title: "MARTIA-FRAME", done: false },
+                { id: "c-cg-7", subject: "Comptabilité de gestion", group: "TD", title: "SODETEC", done: false },
+                { id: "c-cg-8", subject: "Comptabilité de gestion", group: "TD", title: "GEE", done: false },
+                { id: "c-cg-9", subject: "Comptabilité de gestion", group: "TD", title: "EUDES", done: false },
+                { id: "c-cg-10", subject: "Comptabilité de gestion", group: "TD", title: "SYRAH", done: false },
 
-    document.getElementById("stop-qcm-btn").addEventListener("click", () => {
-      state.stopped = true;
-      save();
-      renderQCM();
-    });
+                // DCI
+                { id: "c-dci-cm1", subject: "DCI", group: "CM", title: "CPMC", done: false },
+                { id: "c-dci-cm2", subject: "DCI", group: "CM", title: "Frétillante", done: false },
+                { id: "c-dci-cm3", subject: "DCI", group: "CM", title: "Sophia 1", done: false },
+                { id: "c-dci-11", subject: "DCI", group: "TD1", title: "1.1 Mancelle", done: false },
+                { id: "c-dci-12", subject: "DCI", group: "TD1", title: "1.2 Anony", done: false },
+                { id: "c-dci-13", subject: "DCI", group: "TD1", title: "1.3 California", done: false },
+                { id: "c-dci-14", subject: "DCI", group: "TD1", title: "1.4 Hôtel", done: false },
+                { id: "c-dci-15", subject: "DCI", group: "TD1", title: "1.5 Texas", done: false },
+                { id: "c-dci-16", subject: "DCI", group: "TD1", title: "1.6 Arpège", done: false },
+                { id: "c-dci-17", subject: "DCI", group: "TD1", title: "1.7 Ric", done: false },
+                { id: "c-dci-18", subject: "DCI", group: "TD1", title: "1.8 Valk", done: false },
+                { id: "c-dci-19", subject: "DCI", group: "TD1", title: "1.9 Charbyde", done: false },
+                { id: "c-dci-21", subject: "DCI", group: "TD2", title: "2.1 Anova", done: false },
+                { id: "c-dci-22", subject: "DCI", group: "TD2", title: "2.2 Rebumix", done: false },
+                { id: "c-dci-23", subject: "DCI", group: "TD2", title: "2.3 Nipul", done: false },
+                { id: "c-dci-24", subject: "DCI", group: "TD2", title: "2.4 Messine", done: false },
 
-    document.getElementById("reset-btn").addEventListener("click", () => {
-      state = { checks: {}, answers: {}, stopped: false };
-      save();
-      renderPlanning();
-      renderQCM();
-    });
+                // Diagnostic financier
+                { id: "c-df-1", subject: "Diagnostic financier", group: "TD", title: "TD3 TEXAO", done: false },
+                { id: "c-df-2", subject: "Diagnostic financier", group: "TD", title: "TD4 Synthèse", done: false },
 
-    renderCountdowns();
-    renderPlanning();
-    renderQCM();
-    renderFlashcards();
-  </script>
+                // Comptabilité approfondie
+                { id: "c-ca-1", subject: "Comptabilité approfondie", group: "TD", title: "TD 1–3", done: false },
+                { id: "c-ca-2", subject: "Comptabilité approfondie", group: "TD", title: "TD 3–5", done: false },
+                { id: "c-ca-3", subject: "Comptabilité approfondie", group: "TD", title: "TD 5–8", done: false }
+            ];
+
+            var tasks = [];
+            var casList = [];
+            var qcmQuestions = DEFAULT_QCM.slice();
+            var qcmAnswers = {};
+            var flashcards = DEFAULT_FLASHCARDS.slice();
+            var fcIndex = 0;
+            var fcFlipped = false;
+            var casFilter = "all";
+
+            function loadData() {
+                try {
+                    var st = JSON.parse(localStorage.getItem(STORAGE_TASKS));
+                    tasks = Array.isArray(st) && st.length ? st : JSON.parse(JSON.stringify(DEFAULT_TASKS));
+                } catch (e) {
+                    tasks = JSON.parse(JSON.stringify(DEFAULT_TASKS));
+                }
+                try {
+                    var sc = JSON.parse(localStorage.getItem(STORAGE_CAS));
+                    casList = Array.isArray(sc) && sc.length ? sc : JSON.parse(JSON.stringify(DEFAULT_CAS));
+                } catch (e) {
+                    casList = JSON.parse(JSON.stringify(DEFAULT_CAS));
+                }
+                try {
+                    var sq = JSON.parse(localStorage.getItem(STORAGE_QCM));
+                    if (sq && typeof sq === "object") {
+                        qcmAnswers = sq;
+                    }
+                } catch (e) {
+                    qcmAnswers = {};
+                }
+            }
+
+            function saveTasks() {
+                try { localStorage.setItem(STORAGE_TASKS, JSON.stringify(tasks)); } catch (e) {}
+            }
+            function saveCas() {
+                try { localStorage.setItem(STORAGE_CAS, JSON.stringify(casList)); } catch (e) {}
+            }
+            function saveQcm() {
+                try { localStorage.setItem(STORAGE_QCM, JSON.stringify(qcmAnswers)); } catch (e) {}
+            }
+
+            function escapeHtml(str) {
+                return String(str).replace(/[&<>"']/g, function (s) {
+                    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[s];
+                });
+            }
+
+            function shuffleArray(arr) {
+                var copy = arr.slice();
+                for (var i = copy.length - 1; i > 0; i--) {
+                    var j = Math.floor(Math.random() * (i + 1));
+                    var tmp = copy[i];
+                    copy[i] = copy[j];
+                    copy[j] = tmp;
+                }
+                return copy;
+            }
+
+            // 1. Planning
+            function renderPlanning() {
+                var total = tasks.length;
+                var done = tasks.filter(function (t) { return t.done; }).length;
+                var pct = total ? Math.round((done / total) * 100) : 0;
+
+                document.getElementById("global-progress-text").textContent = done + " / " + total + " tâches terminées";
+                document.getElementById("global-progress-pct").textContent = pct + "%";
+                document.getElementById("global-progress-bar").style.width = pct + "%";
+
+                var days = [];
+                tasks.forEach(function (t) {
+                    if (days.indexOf(t.day) === -1) days.push(t.day);
+                });
+
+                var container = document.getElementById("planning-container");
+                container.innerHTML = "";
+
+                days.forEach(function (day) {
+                    var dTasks = tasks.filter(function (t) { return t.day === day; });
+                    var dDone = dTasks.filter(function (t) { return t.done; }).length;
+                    var dPct = dTasks.length ? Math.round((dDone / dTasks.length) * 100) : 0;
+                    var subject = dTasks[0] ? dTasks[0].subject : "";
+
+                    var card = document.createElement("div");
+                    card.className = "card";
+
+                    var header = document.createElement("div");
+                    header.className = "card-header";
+                    header.innerHTML =
+                        "<div>" +
+                        "<div class=\"card-title\">" + escapeHtml(day) + " — " + escapeHtml(subject) + "</div>" +
+                        "<div class=\"card-subtitle\">" + dDone + " / " + dTasks.length + " fait(s)</div>" +
+                        "</div>" +
+                        "<strong style=\"font-size:12.5px; color:var(--accent);\">" + dPct + "%</strong>";
+                    card.appendChild(header);
+
+                    var track = document.createElement("div");
+                    track.className = "progress-track";
+                    track.style.height = "6px";
+                    track.style.marginTop = "8px";
+                    track.innerHTML = "<div class=\"progress-fill\" style=\"width:" + dPct + "%;\"></div>";
+                    card.appendChild(track);
+
+                    var list = document.createElement("div");
+                    list.className = "task-list";
+
+                    dTasks.forEach(function (t) {
+                        var row = document.createElement("div");
+                        row.className = "task-item" + (t.done ? " done" : "");
+
+                        var label = document.createElement("label");
+                        label.className = "task-label";
+
+                        var cb = document.createElement("input");
+                        cb.type = "checkbox";
+                        cb.checked = !!t.done;
+                        cb.addEventListener("change", function () {
+                            t.done = cb.checked;
+                            saveTasks();
+                            renderPlanning();
+                        });
+
+                        var txt = document.createElement("div");
+                        txt.className = "task-text";
+                        txt.textContent = t.label;
+
+                        label.appendChild(cb);
+                        label.appendChild(txt);
+
+                        var del = document.createElement("button");
+                        del.type = "button";
+                        del.className = "delete-btn";
+                        del.title = "Supprimer";
+                        del.textContent = "×";
+                        del.addEventListener("click", function () {
+                            tasks = tasks.filter(function (x) { return x.id !== t.id; });
+                            saveTasks();
+                            renderPlanning();
+                        });
+
+                        row.appendChild(label);
+                        row.appendChild(del);
+                        list.appendChild(row);
+                    });
+
+                    card.appendChild(list);
+
+                    var addRow = document.createElement("div");
+                    addRow.className = "add-row";
+
+                    var input = document.createElement("input");
+                    input.type = "text";
+                    input.className = "add-input";
+                    input.placeholder = "Ajouter une tâche...";
+
+                    var addBtn = document.createElement("button");
+                    addBtn.type = "button";
+                    addBtn.className = "btn btn-sm";
+                    addBtn.textContent = "Ajouter";
+
+                    function doAdd() {
+                        var val = input.value.trim();
+                        if (!val) return;
+                        tasks.push({
+                            id: "t-custom-" + Date.now() + "-" + Math.floor(Math.random() * 1000),
+                            day: day,
+                            subject: subject,
+                            label: val,
+                            done: false
+                        });
+                        saveTasks();
+                        renderPlanning();
+                    }
+
+                    addBtn.addEventListener("click", doAdd);
+                    input.addEventListener("keydown", function (e) {
+                        if (e.key === "Enter") doAdd();
+                    });
+
+                    addRow.appendChild(input);
+                    addRow.appendChild(addBtn);
+                    card.appendChild(addRow);
+
+                    container.appendChild(card);
+                });
+            }
+
+            // 2. Annales & Pièges Stats
+            function renderAnnales() {
+                var ac = document.getElementById("annales-container");
+                ac.innerHTML = ANNALES.map(function (a) {
+                    return "<div class=\"card\">" +
+                        "<div class=\"card-title\">" + escapeHtml(a.title) + "</div>" +
+                        "<div class=\"card-subtitle\" style=\"margin-top:4px;\">" + escapeHtml(a.desc) + "</div>" +
+                        "<span class=\"tag\">" + escapeHtml(a.subject) + "</span>" +
+                        "</div>";
+                }).join("");
+
+                var tc = document.getElementById("stats-traps-container");
+                tc.innerHTML = STATS_TRAPS.map(function (item) {
+                    return "<div class=\"card\">" +
+                        "<div class=\"card-title\">" + escapeHtml(item.title) + "</div>" +
+                        "<div class=\"card-subtitle\" style=\"margin-top:5px;\">" + escapeHtml(item.body) + "</div>" +
+                        "</div>";
+                }).join("");
+            }
+
+            // 3. QCM Profs (RH)
+            function renderProfs() {
+                var rc = document.getElementById("rh-bank-container");
+                rc.innerHTML = RH_BANK.map(function (item) {
+                    return "<div class=\"card\">" +
+                        "<div class=\"card-title\">" + escapeHtml(item.title) + "</div>" +
+                        "<div class=\"card-subtitle\" style=\"margin-top:5px;\">" + escapeHtml(item.body) + "</div>" +
+                        "</div>";
+                }).join("");
+            }
+
+            // 4. QCM
+            function updateQcmScore() {
+                var keys = Object.keys(qcmAnswers);
+                var answered = keys.length;
+                var score = 0;
+                keys.forEach(function (idx) {
+                    var q = qcmQuestions[Number(idx)];
+                    if (q && q.answer === qcmAnswers[idx]) score++;
+                });
+                document.getElementById("qcm-score-label").textContent = "Score : " + score + " / " + answered + " (total : " + qcmQuestions.length + ")";
+                return { score: score, answered: answered };
+            }
+
+            function renderQcm() {
+                updateQcmScore();
+                var list = document.getElementById("qcm-list");
+                list.innerHTML = "";
+
+                qcmQuestions.forEach(function (item, qIdx) {
+                    var chosen = qcmAnswers[qIdx];
+                    var isAnswered = chosen !== undefined;
+
+                    var card = document.createElement("div");
+                    card.className = "card";
+
+                    var qTitle = document.createElement("div");
+                    qTitle.className = "qcm-question";
+                    qTitle.textContent = "Q" + (qIdx + 1) + ". " + item.q;
+                    card.appendChild(qTitle);
+
+                    var optsWrap = document.createElement("div");
+                    optsWrap.className = "qcm-options";
+
+                    item.options.forEach(function (opt, oIdx) {
+                        var btn = document.createElement("button");
+                        btn.type = "button";
+                        btn.className = "qcm-option";
+                        if (isAnswered) {
+                            btn.classList.add("locked");
+                            btn.disabled = true;
+                            if (oIdx === item.answer) {
+                                btn.classList.add("correct");
+                            } else if (oIdx === chosen) {
+                                btn.classList.add("wrong");
+                            }
+                        }
+
+                        var textDiv = document.createElement("div");
+                        textDiv.textContent = opt;
+                        btn.appendChild(textDiv);
+
+                        if (isAnswered && (oIdx === item.answer || oIdx === chosen)) {
+                            var expl = document.createElement("div");
+                            expl.className = "qcm-explanation";
+                            expl.textContent = item.explanation;
+                            btn.appendChild(expl);
+                        }
+
+                        btn.addEventListener("click", function () {
+                            if (qcmAnswers[qIdx] !== undefined) return;
+                            qcmAnswers[qIdx] = oIdx;
+                            saveQcm();
+                            renderQcm();
+                        });
+
+                        optsWrap.appendChild(btn);
+                    });
+
+                    card.appendChild(optsWrap);
+                    list.appendChild(card);
+                });
+            }
+
+            // 5. Flashcards
+            function renderFlashcard() {
+                var card = flashcards[fcIndex];
+                document.getElementById("fc-counter").textContent = "Carte " + (fcIndex + 1) + " / " + flashcards.length + " · " + card.subject;
+                document.getElementById("fc-side").textContent = fcFlipped ? "RÉPONSE" : "QUESTION";
+                document.getElementById("fc-content").textContent = fcFlipped ? card.a : card.q;
+                document.getElementById("fc-hint").textContent = fcFlipped ? "Clique pour revenir à la question" : "Clique sur la carte pour voir la réponse";
+            }
+
+            // 6. Cas pratiques
+            function renderCas() {
+                var total = casList.length;
+                var done = casList.filter(function (c) { return c.done; }).length;
+                var pct = total ? Math.round((done / total) * 100) : 0;
+
+                document.getElementById("cas-progress-text").textContent = done + " / " + total + " cas faits";
+                document.getElementById("cas-progress-pct").textContent = pct + "%";
+                document.getElementById("cas-progress-bar").style.width = pct + "%";
+
+                var subjects = [];
+                if (casFilter === "all") {
+                    casList.forEach(function (c) {
+                        if (subjects.indexOf(c.subject) === -1) subjects.push(c.subject);
+                    });
+                } else {
+                    subjects.push(casFilter);
+                }
+
+                var container = document.getElementById("cas-container");
+                container.innerHTML = "";
+
+                subjects.forEach(function (sub) {
+                    var subCas = casList.filter(function (c) { return c.subject === sub; });
+                    var subDone = subCas.filter(function (c) { return c.done; }).length;
+
+                    var card = document.createElement("div");
+                    card.className = "card";
+
+                    var header = document.createElement("div");
+                    header.className = "card-header";
+                    header.innerHTML =
+                        "<div class=\"card-title\">" + escapeHtml(sub) + "</div>" +
+                        "<span style=\"font-size:12px; color:var(--text-muted); font-weight:600;\">" + subDone + " / " + subCas.length + "</span>";
+                    card.appendChild(header);
+
+                    var list = document.createElement("div");
+                    list.className = "task-list";
+
+                    subCas.forEach(function (c) {
+                        var row = document.createElement("div");
+                        row.className = "task-item" + (c.done ? " done" : "");
+
+                        var label = document.createElement("label");
+                        label.className = "task-label";
+
+                        var cb = document.createElement("input");
+                        cb.type = "checkbox";
+                        cb.checked = !!c.done;
+                        cb.addEventListener("change", function () {
+                            c.done = cb.checked;
+                            saveCas();
+                            renderCas();
+                        });
+
+                        var info = document.createElement("div");
+                        info.style.flex = "1";
+                        info.innerHTML =
+                            "<div class=\"task-text\">" + escapeHtml(c.title) + "</div>" +
+                            "<div class=\"task-meta\">" + escapeHtml(c.group) + "</div>";
+
+                        label.appendChild(cb);
+                        label.appendChild(info);
+                        row.appendChild(label);
+                        list.appendChild(row);
+                    });
+
+                    card.appendChild(list);
+                    container.appendChild(card);
+                });
+            }
+
+            function bindEvents() {
+                document.querySelectorAll(".nav-tab").forEach(function (btn) {
+                    btn.addEventListener("click", function () {
+                        document.querySelectorAll(".nav-tab").forEach(function (b) { b.classList.remove("active"); });
+                        btn.classList.add("active");
+                        document.querySelectorAll(".tab-panel").forEach(function (p) { p.classList.remove("active"); });
+                        document.getElementById("tab-" + btn.getAttribute("data-tab")).classList.add("active");
+                        window.scrollTo({ top: 0, behavior: "smooth" });
+                    });
+                });
+
+                document.getElementById("reset-btn").addEventListener("click", function () {
+                    try { localStorage.clear(); } catch (e) {}
+                    location.reload();
+                });
+
+                document.getElementById("qcm-shuffle-btn").addEventListener("click", function () {
+                    qcmQuestions = shuffleArray(qcmQuestions);
+                    qcmAnswers = {};
+                    saveQcm();
+                    document.getElementById("qcm-score-banner").classList.remove("visible");
+                    renderQcm();
+                });
+
+                document.getElementById("qcm-finish-btn").addEventListener("click", function () {
+                    var res = updateQcmScore();
+                    document.getElementById("qcm-final-text").textContent =
+                        "Score final : " + res.score + " / " + qcmQuestions.length + " (" + res.answered + " question(s) répondue(s))";
+                    document.getElementById("qcm-score-banner").classList.add("visible");
+                });
+
+                document.getElementById("qcm-restart-btn").addEventListener("click", function () {
+                    qcmAnswers = {};
+                    saveQcm();
+                    document.getElementById("qcm-score-banner").classList.remove("visible");
+                    renderQcm();
+                });
+
+                document.getElementById("flashcard-card").addEventListener("click", function () {
+                    fcFlipped = !fcFlipped;
+                    renderFlashcard();
+                });
+                document.getElementById("fc-flip-btn").addEventListener("click", function () {
+                    fcFlipped = !fcFlipped;
+                    renderFlashcard();
+                });
+                document.getElementById("fc-prev-btn").addEventListener("click", function () {
+                    fcIndex = (fcIndex - 1 + flashcards.length) % flashcards.length;
+                    fcFlipped = false;
+                    renderFlashcard();
+                });
+                document.getElementById("fc-next-btn").addEventListener("click", function () {
+                    fcIndex = (fcIndex + 1) % flashcards.length;
+                    fcFlipped = false;
+                    renderFlashcard();
+                });
+                document.getElementById("fc-shuffle-btn").addEventListener("click", function () {
+                    flashcards = shuffleArray(flashcards);
+                    fcIndex = 0;
+                    fcFlipped = false;
+                    renderFlashcard();
+                });
+
+                document.querySelectorAll("#cas-filters .filter-pill").forEach(function (pill) {
+                    pill.addEventListener("click", function () {
+                        document.querySelectorAll("#cas-filters .filter-pill").forEach(function (p) { p.classList.remove("active"); });
+                        pill.classList.add("active");
+                        casFilter = pill.getAttribute("data-subject");
+                        renderCas();
+                    });
+                });
+            }
+
+            window.onload = function () {
+                loadData();
+                bindEvents();
+                renderPlanning();
+                renderAnnales();
+                renderProfs();
+                renderQcm();
+                renderFlashcard();
+                renderCas();
+            };
+        })();
+    </script>
 </body>
 </html>
