@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Révisions L3 Gestion — Paris Nanterre</title>
+  <style>
+    :root {
+      --bg: #FAF6F0;
+      --surface: #FFFDF9;
+      --ink: #3B2820;
+      --muted: #755D52;
+      --accent: #B87333;
+      --accent-soft: #F3E5D6;
+      --ok: #4A7C59;
+      --warn: #B84A39;
+      --border: #E5D8C9;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      padding-bottom: 92px;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(250, 246, 240, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    header h1 { margin: 0; font-size: 1.05rem; font-weight: 700; }
+    header p { margin: 2px 0 0; font-size: 0.8rem; color: var(--muted); }
+    .btn {
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    main { max-width: 960px; margin: 0 auto; padding: 18px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .grid-exams {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 10px;
+    }
+    .exam-tile {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      background: var(--bg);
+    }
+    .exam-tile strong { display: block; font-size: 0.92rem; }
+    .exam-tile span { font-size: 0.8rem; color: var(--muted); }
+    .badge {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .badge-ok { background: #E3EFE6; color: var(--ok); }
+    .badge-warn { background: #F7E5E2; color: var(--warn); }
+    .plan-row {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .plan-row:last-child { border-bottom: 0; }
+    .plan-row.off { opacity: 0.65; }
+    .plan-row input[type="checkbox"] {
+      width: 24px;
+      height: 24px;
+      flex: 0 0 24px;
+      accent-color: var(--ok);
+      margin-top: 2px;
+    }
+    .nav-bar {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      z-index: 30;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: flex;
+      overflow-x: auto;
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+      gap: 6px;
+    }
+    .nav-btn {
+      flex: 1 0 auto;
+      min-height: 48px;
+      padding: 0 12px;
+      border: 0;
+      border-radius: 12px;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+    .nav-btn.active { background: var(--accent-soft); color: var(--ink); }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .flashcard {
+      min-height: 170px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .qcm-opt {
+      display: block;
+      width: 100%;
+      text-align: left;
+      min-height: 48px;
+      margin: 8px 0;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+    .qcm-opt.correct { border-color: var(--ok); background: #E9F4EC; }
+    .qcm-opt.wrong { border-color: var(--warn); background: #FBEAE7; }
+    .expl { margin-top: 8px; padding: 10px 12px; border-radius: 10px; background: var(--bg); font-size: 0.88rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Révisions L3 Gestion</h1>
+      <p id="today-label">Début planning : lundi 21/12/2026 (Lun–Ven, week-ends off)</p>
+    </div>
+    <button class="btn" id="reset-btn" type="button">Réinitialiser</button>
+  </header>
+
+  <main>
+    <!-- 1. Aujourd'hui / Cours -->
+    <section id="tab-today" class="tab-panel active">
+      <div class="card">
+        <strong>Comptes à rebours (7 examens — janvier 2027)</strong>
+        <div class="grid-exams" id="countdowns" style="margin-top:12px;"></div>
+      </div>
+      <div class="card">
+        <strong>Planning réparti (Lun–Ven uniquement, dès le 21/12/2026)</strong>
+        <div id="planning-list" style="margin-top:8px;"></div>
+      </div>
+    </section>
+
+    <!-- 2. Annales -->
+    <section id="tab-annales" class="tab-panel">
+      <div class="card">
+        <h2>Annales interactives</h2>
+        <p style="color:var(--muted);">Aucun sujet d'annale PDF n'a encore été trouvé dans ton Drive. Dès que tu m'en fournis, ils s'afficheront ici en mode QCM corrigé.</p>
+      </div>
+    </section>
+
+    <!-- 3. QCM Profs -->
+    <section id="tab-profs" class="tab-panel">
+      <div class="card">
+        <h2>QCM Profs</h2>
+        <p style="color:var(--muted);">Réservé exclusivement aux pré-tests, entraînements et séances de révision écrits par tes enseignants (aucun QCM inventé ici).</p>
+      </div>
+    </section>
+
+    <!-- 4. QCM -->
+    <section id="tab-qcm" class="tab-panel">
+      <div class="card" style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between;">
+        <div>
+          <strong>QCM d'entraînement</strong>
+          <div id="qcm-score" style="font-size:0.85rem; color:var(--muted);">Score : 0 / 0</div>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn" id="shuffle-btn" type="button">Mélanger</button>
+          <button class="btn btn-primary" id="stop-qcm-btn" type="button">Arrêter &amp; voir score</button>
+        </div>
+      </div>
+      <div id="qcm-container"></div>
+    </section>
+
+    <!-- 5. Flashcards -->
+    <section id="tab-flashcards" class="tab-panel">
+      <div id="flashcards-list"></div>
+    </section>
+
+    <!-- 6. Cas pratiques -->
+    <section id="tab-cas" class="tab-panel">
+      <div class="card">
+        <h3>Comportement du consommateur — TD3 : « Le Canard Laqué »</h3>
+        <p>Mêmes plats, deux présentations : le menu A (photos, codes, jaune/rouge) infère un positionnement rapide et économique ; le menu B (sans photos, typographie sobre, beige/or) active un effet de halo haut de gamme.</p>
+      </div>
+      <div class="card">
+        <h3>Comptabilité approfondie — TD 3/4/5 : Régularisations</h3>
+        <p>Créances douteuses et irrécouvrables (ex. Bourdon, Benjamin), ajustements VMP (5903 / 68665 / 78665) et stocks (6037/37, 395/397) selon le principe de prudence.</p>
+      </div>
+    </section>
+  </main>
+
+  <nav class="nav-bar" aria-label="Navigation principale">
+    <button class="nav-btn active" data-tab="today">Aujourd'hui</button>
+    <button class="nav-btn" data-tab="annales">Annales</button>
+    <button class="nav-btn" data-tab="profs">QCM Profs</button>
+    <button class="nav-btn" data-tab="qcm">QCM</button>
+    <button class="nav-btn" data-tab="flashcards">Flashcards</button>
+    <button class="nav-btn" data-tab="cas">Cas</button>
+  </nav>
+
+  <script>
+    const STORAGE_KEY = "nanterre_l3_rev_v2";
+    const REF_DATE = new Date("2026-12-18T09:00:00");
+
+    const EXAMS = [
+      { name: "Comptabilité financière approfondie", date: "2027-01-04", status: "PDF prêts", cls: "badge-ok" },
+      { name: "Comportement du consommateur", date: "2027-01-04", status: "PDF prêts", cls: "badge-ok" },
+      { name: "Introduction à la fonction RH", date: "2027-01-06", status: "En attente PDF", cls: "badge-warn" },
+      { name: "Décisions et choix d'investissement", date: "2027-01-07", status: "En attente PDF", cls: "badge-warn" },
+      { name: "Comptabilité de gestion", date: "2027-01-11", status: "En attente PDF", cls: "badge-warn" },
+      { name: "Diagnostic financier", date: "2027-01-13", status: "En attente PDF", cls: "badge-warn" },
+      { name: "Statistiques appliquées aux sciences de gestion", date: "2027-01-15", status: "En attente PDF", cls: "badge-warn" }
+    ];
+
+    const PLANNING = [
+      { id: "d21", label: "Lun 21/12 — Conso (CM1–4, TD1–2) & Compta appro (créances)" },
+      { id: "d22", label: "Mar 22/12 — Compta appro (VMP, stocks) & RH (bases)" },
+      { id: "d23", label: "Mer 23/12 — Investissement & Conso (attitudes, TD3)" },
+      { id: "d24", label: "Jeu 24/12 — Compta gestion & Diagnostic financier" },
+      { id: "d25", label: "Ven 25/12 — Stats + Flashcards / QCM" },
+      { id: "off1", label: "Sam 26/12 & Dim 27/12 — Repos (week-end off)", off: true },
+      { id: "d28", label: "Lun 28/12 — Révision complète Compta appro" },
+      { id: "d29", label: "Mar 29/12 — Révision complète Conso + cas Le Canard Laqué" },
+      { id: "d30", label: "Mer 30/12 — RH approfondissement & Investissement (exercices)" },
+      { id: "d31", label: "Jeu 31/12 — Compta gestion & Diagnostic financier (entraînement)" },
+      { id: "d01", label: "Ven 01/01 — Ciblé points faibles (Compta appro & Conso)" },
+      { id: "off2", label: "Sam 02/01 & Dim 03/01 — Repos (week-end off)", off: true },
+      { id: "e04", label: "Lun 04/01 — EXAMENS : Compta appro + Conso" },
+      { id: "d05", label: "Mar 05/01 — Dernières révisions : RH" },
+      { id: "e06", label: "Mer 06/01 — EXAMEN : RH (+ Investissement)" },
+      { id: "e07", label: "Jeu 07/01 — EXAMEN : Décisions et choix d'investissement" },
+      { id: "d08", label: "Ven 08/01 — Révisions : Comptabilité de gestion" },
+      { id: "off3", label: "Sam 09/01 & Dim 10/01 — Repos (week-end off)", off: true },
+      { id: "e11", label: "Lun 11/01 — EXAMEN : Comptabilité de gestion" },
+      { id: "d12", label: "Mar 12/01 — Dernières révisions : Diagnostic financier" },
+      { id: "e13", label: "Mer 13/01 — EXAMEN : Diagnostic financier" },
+      { id: "d14", label: "Jeu 14/01 — Dernières révisions : Statistiques" },
+      { id: "e15", label: "Ven 15/01 — EXAMEN : Statistiques appliquées" }
+    ];
+
+    const QCMS = [
+      {
+        id: "q1",
+        q: "Selon l'article de Zi Wang (TD1), qu'est-ce qui distingue un système de recommandation intuitif d'un système intrusif ?",
+        opts: [
+          { t: "La transparence, le contrôle perçu et la pertinence des suggestions", ok: true, ex: "Vrai : l'intrusivité tient surtout à la perception de collecte opaque ou excessive de données." },
+          { t: "Uniquement la présence d'une interface vocale", ok: false, ex: "Faux : le texte ne réduit pas l'intrusivité à la voix." },
+          { t: "L'absence totale de personnalisation", ok: false, ex: "Faux : la personnalisation pertinente peut renforcer l'intuitivité." }
+        ]
+      },
+      {
+        id: "q2",
+        q: "En comptabilité approfondie, quel compte enregistre la variation de stock de marchandises ?",
+        opts: [
+          { t: "6037 / 37", ok: true, ex: "Vrai : 6037 correspond aux variations de stocks de marchandises." },
+          { t: "71355 / 355", ok: false, ex: "Faux : 71355 / 355 concerne les produits finis." },
+          { t: "654 / 411", ok: false, ex: "Faux : cela relève des pertes sur créances irrécouvrables." }
+        ]
+      }
+    ];
+
+    const FLASHCARDS = [
+      { rect: "Effet de halo (TD3)", vers: "L'impression globale (menu, décors, typographie) influence l'évaluation du prix et de la qualité." },
+      { rect: "Principe de prudence", vers: "Constatation des dépréciations probables dès l'inventaire pour ne pas surévaluer l'actif." },
+      { rect: "Conditionnement classique", vers: "Association répétée d'un stimulus neutre (devenu SC) à un SNC pour déclencher une RC." }
+    ];
+
+    let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{"checks":{},"answers":{},"stopped":false}');
+    function save() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+
+    function renderCountdowns() {
+      const el = document.getElementById("countdowns");
+      el.innerHTML = EXAMS.map(e => {
+        const diff = Math.ceil((new Date(e.date + "T09:00:00") - REF_DATE) / 86400000);
+        return `<div class="exam-tile"><strong>${e.name}</strong><span>${e.date.split("-").reverse().join("/")} • J-${diff}</span><div class="badge ${e.cls}">${e.status}</div></div>`;
+      }).join("");
+    }
+
+    function renderPlanning() {
+      const el = document.getElementById("planning-list");
+      el.innerHTML = PLANNING.map(p => `
+        <label class="plan-row ${p.off ? "off" : ""}">
+          <input type="checkbox" ${p.off ? "disabled" : ""} ${state.checks[p.id] ? "checked" : ""} data-id="${p.id}" />
+          <span>${p.label}</span>
+        </label>
+      `).join("");
+      el.querySelectorAll("input[type=checkbox]").forEach(cb => {
+        cb.addEventListener("change", () => {
+          state.checks[cb.dataset.id] = cb.checked;
+          save();
+        });
+      });
+    }
+
+    function shuffleArray(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    let qcmOrder = QCMS.map(q => ({ ...q, opts: shuffleArray(q.opts) }));
+
+    function renderQCM() {
+      const wrap = document.getElementById("qcm-container");
+      let okCount = 0;
+      const answeredCount = Object.keys(state.answers).length;
+      wrap.innerHTML = qcmOrder.map((q, idx) => {
+        const chosen = state.answers[q.id];
+        const optsHtml = q.opts.map((o, oi) => {
+          let cls = "qcm-opt";
+          if (chosen !== undefined || state.stopped) {
+            if (o.ok) cls += " correct";
+            else if (chosen === oi) cls += " wrong";
+          }
+          const showEx = (chosen === oi || (state.stopped && o.ok));
+          return `<button class="${cls}" data-qid="${q.id}" data-oi="${oi}" type="button">${o.t}${showEx ? `<div class="expl">${o.ex}</div>` : ""}</button>`;
+        }).join("");
+        return `<div class="card"><strong>Q${idx + 1}. ${q.q}</strong>${optsHtml}</div>`;
+      }).join("");
+
+      QCMS.forEach(q => {
+        const c = state.answers[q.id];
+        if (c !== undefined) {
+          const found = qcmOrder.find(x => x.id === q.id);
+          if (found && found.opts[c] && found.opts[c].ok) okCount++;
+        }
+      });
+      document.getElementById("qcm-score").textContent = `Score : ${okCount} / ${answeredCount} (total : ${QCMS.length})`;
+
+      wrap.querySelectorAll(".qcm-opt").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.answers[btn.dataset.qid] = Number(btn.dataset.oi);
+          save();
+          renderQCM();
+        });
+      });
+    }
+
+    function renderFlashcards() {
+      const el = document.getElementById("flashcards-list");
+      el.innerHTML = FLASHCARDS.map((f, i) => `
+        <div class="card flashcard" data-i="${i}">
+          <span class="badge">Recto — toucher pour retourner</span>
+          <strong style="margin-top:10px; font-size:1.05rem;">${f.rect}</strong>
+          <p class="fc-back" style="display:none; margin-top:10px; color:var(--muted);">${f.vers}</p>
+        </div>
+      `).join("");
+      el.querySelectorAll(".flashcard").forEach(card => {
+        card.addEventListener("click", () => {
+          const back = card.querySelector(".fc-back");
+          const badge = card.querySelector(".badge");
+          const open = back.style.display === "block";
+          back.style.display = open ? "none" : "block";
+          badge.textContent = open ? "Recto — toucher pour retourner" : "Verso";
+        });
+      });
+    }
+
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    document.getElementById("shuffle-btn").addEventListener("click", () => {
+      qcmOrder = shuffleArray(QCMS).map(q => ({ ...q, opts: shuffleArray(q.opts) }));
+      renderQCM();
+    });
+
+    document.getElementById("stop-qcm-btn").addEventListener("click", () => {
+      state.stopped = true;
+      save();
+      renderQCM();
+    });
+
+    document.getElementById("reset-btn").addEventListener("click", () => {
+      state = { checks: {}, answers: {}, stopped: false };
+      save();
+      renderPlanning();
+      renderQCM();
+    });
+
+    renderCountdowns();
+    renderPlanning();
+    renderQCM();
+    renderFlashcards();
+  </script>
+</body>
+</html>
